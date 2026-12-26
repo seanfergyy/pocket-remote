@@ -1,0 +1,10 @@
+Skydive Remote
+Copyright 2026 seanfergyy
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Parts of this work come from skydive-remote-control, copyright 2026 Skydive Remote contributors, under the MIT License.
+The iPhone app can speak the message format of iCTRL (https://github.com/OpenMinis/iCTRL). No iCTRL code is included.
+Full texts are in ThirdParty.txt.
+
+Not affiliated with OpenAI, Anthropic, Apple or the iCTRL project.

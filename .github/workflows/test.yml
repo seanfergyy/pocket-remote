@@ -1,0 +1,48 @@
+name: Test Mac and web app
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Build Mac companion
+        run: CONFIG=debug scripts/build-mac.sh
+      - name: Check pairing and owner rules
+        run: scripts/test-gate.sh
+      - name: Check voice activation and cleanup
+        run: scripts/test-listener.sh
+      - name: Check preview window exclusions
+        run: |
+          swiftc -parse-as-library Mac/Sources/Remote/PreviewWindow.swift scripts/test-preview.swift -o .build/test-preview
+          .build/test-preview
+      - name: Check the request router
+        run: swift test --package-path Mac
+      - name: Check HTTP API
+        run: python3 scripts/test-mac.py
+      - name: Check iPhone app networking against the Mac app
+        run: |
+          scripts/test-address.sh
+          scripts/test-app.sh
+      - name: Check iPhone control's rules
+        run: scripts/test-phone.sh
+      - name: Check that iPhone control is off
+        run: scripts/test-off.sh
+      # The iPhone helper isn't published yet, so only the app is built.
+      - name: Build the iPhone app, unsigned
+        run: scripts/install-iphone.sh --check
+      - name: Install browser tests
+        run: |
+          npm install --prefix .build/browser --no-audit --no-fund playwright@1.66.1
+          .build/browser/node_modules/.bin/playwright install webkit chromium
+      - name: Test the packaged app in WebKit and Chromium
+        env:
+          NODE_PATH: .build/browser/node_modules
+          REMOTE_BIN: out/Skydive Remote.app/Contents/MacOS/Remote
+        run: |
+          WEBKIT=1 node scripts/test-web.cjs
+          node scripts/test-web.cjs

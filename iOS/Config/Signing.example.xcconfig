@@ -1,0 +1,5 @@
+// Copy to Signing.local.xcconfig. scripts/install-iphone.sh writes it for you.
+// The team is the 10 characters in Xcode > Settings > Apple Accounts.
+// The prefix must be one nobody else uses with Apple.
+DEVELOPMENT_TEAM = ABCDE12345
+APP_PREFIX = com.example.you

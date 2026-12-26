@@ -1,0 +1,5 @@
+// Who signs the iPhone apps. Keep your own values out of this file:
+// put them in Signing.local.xcconfig beside it, which git ignores. See Signing.example.xcconfig.
+APP_PREFIX = io.github.seanfergyy
+DEVELOPMENT_TEAM =
+#include? "Signing.local.xcconfig"
