@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/logo.png" width="128" alt="Pocket Remote logo: the face of an otter">
+</p>
+
 # Pocket Remote
 
 See and control your Mac from your iPhone. The app inside is currently called **Skydive Remote**.
